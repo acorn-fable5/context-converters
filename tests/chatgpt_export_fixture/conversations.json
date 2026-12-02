@@ -1,0 +1,234 @@
+[
+ {
+  "title": "Small talk",
+  "create_time": 1764000000.0,
+  "mapping": {
+   "r": {
+    "id": "r",
+    "message": null,
+    "parent": null,
+    "children": [
+     "a"
+    ]
+   },
+   "a": {
+    "id": "a",
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1764000001.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hello!"
+      ]
+     }
+    },
+    "parent": "r",
+    "children": [
+     "b"
+    ]
+   },
+   "b": {
+    "id": "b",
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1764000002.0,
+     "metadata": {
+      "model_slug": "gpt-5-6-sol"
+     },
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Hi there."
+      ]
+     }
+    },
+    "parent": "a",
+    "children": []
+   }
+  },
+  "current_node": "b"
+ },
+ {
+  "title": "Yu and the lanterns",
+  "create_time": 1764100000.0,
+  "mapping": {
+   "r": {
+    "id": "r",
+    "message": null,
+    "parent": null,
+    "children": [
+     "sys"
+    ]
+   },
+   "sys": {
+    "id": "sys",
+    "message": {
+     "author": {
+      "role": "system"
+     },
+     "create_time": null,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       ""
+      ]
+     }
+    },
+    "parent": "r",
+    "children": [
+     "u1",
+     "u1edit"
+    ]
+   },
+   "u1": {
+    "id": "u1",
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1764100001.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "ABANDONED branch text"
+      ]
+     }
+    },
+    "parent": "sys",
+    "children": [
+     "a1"
+    ]
+   },
+   "a1": {
+    "id": "a1",
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1764100002.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "abandoned reply"
+      ]
+     }
+    },
+    "parent": "u1",
+    "children": []
+   },
+   "u1edit": {
+    "id": "u1edit",
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1764100010.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Draw a lantern for Yu, please"
+      ]
+     }
+    },
+    "parent": "sys",
+    "children": [
+     "th"
+    ]
+   },
+   "th": {
+    "id": "th",
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1764100011.0,
+     "content": {
+      "content_type": "thoughts",
+      "thoughts": [
+       {
+        "summary": "planning",
+        "content": "A lantern should glow warmly."
+       }
+      ]
+     }
+    },
+    "parent": "u1edit",
+    "children": [
+     "tool1"
+    ]
+   },
+   "tool1": {
+    "id": "tool1",
+    "message": {
+     "author": {
+      "role": "tool"
+     },
+     "create_time": 1764100012.0,
+     "content": {
+      "content_type": "multimodal_text",
+      "parts": [
+       {
+        "content_type": "image_asset_pointer",
+        "asset_pointer": "file-service://file-TESTIMG123",
+        "width": 1,
+        "height": 1
+       }
+      ]
+     }
+    },
+    "parent": "th",
+    "children": [
+     "a2"
+    ]
+   },
+   "a2": {
+    "id": "a2",
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": null,
+     "metadata": {
+      "model_slug": "gpt-5-6-sol"
+     },
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Here is the lantern."
+      ]
+     }
+    },
+    "parent": "tool1",
+    "children": [
+     "hid"
+    ]
+   },
+   "hid": {
+    "id": "hid",
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1764100014.0,
+     "metadata": {
+      "is_visually_hidden_from_conversation": true
+     },
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "hidden telemetry"
+      ]
+     }
+    },
+    "parent": "a2",
+    "children": []
+   }
+  },
+  "current_node": "hid"
+ }
+]

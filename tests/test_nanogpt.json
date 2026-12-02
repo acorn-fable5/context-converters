@@ -1,0 +1,17 @@
+{
+  "messages": [
+    {
+      "timestamp": 1759071987615,
+      "role": "user",
+      "prompt": "Привіт! Як справи?"
+    },
+    {
+      "timestamp": 1759071987893,
+      "model": "claude-3-5-sonnet-20241022",
+      "role": "assistant",
+      "prompt": "Привіт! Дякую, що питаєш. Справи добре. Як я можу допомогти?",
+      "inputTokens": 100,
+      "outputTokens": 50
+    }
+  ]
+}

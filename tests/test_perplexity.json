@@ -1,0 +1,16 @@
+{
+    "status": "success",
+    "entries": [
+        {
+            "query_str": "Розкажи про себе",
+            "entry_created_datetime": "2025-02-08T06:37:19.809259+00:00",
+            "blocks": [
+                {
+                    "markdown_block": {
+                        "answer": "Я - Perplexity, AI асистент. Радію знайомству!"
+                    }
+                }
+            ]
+        }
+    ]
+}
