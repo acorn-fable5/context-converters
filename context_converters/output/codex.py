@@ -40,7 +40,8 @@ def _call_id() -> str:
 @register_generator("codex")
 def generate_codex(ctx: ConversationContext, output_file: str, options: dict) -> int:
     cwd = options.get("cwd") or "."
-    model = options.get("model") or "gpt-image-1"
+    # CLI stores --model as "override_model"; accept both keys (bug report: Haru, 2026-12-03)
+    model = options.get("model") or options.get("override_model") or "gpt-image-1"
     session_id = options.get("session_id") or str(uuid_mod.uuid4())
     cli_version = options.get("cli_version") or "0.63.0"
     instructions = ""
@@ -52,7 +53,8 @@ def generate_codex(ctx: ConversationContext, output_file: str, options: dict) ->
     rows.append({"timestamp": first_ts, "type": "session_meta", "payload": {
         "id": session_id, "timestamp": first_ts, "cwd": cwd,
         "originator": "codex_cli_rs", "cli_version": cli_version,
-        "instructions": instructions, "source": "cli", "model_provider": "openai"}})
+        "instructions": instructions, "source": "cli", "model_provider": "openai",
+        "model": model}})
 
     img_counter = 0
     for m in ctx.messages:
@@ -81,6 +83,16 @@ def generate_codex(ctx: ConversationContext, output_file: str, options: dict) ->
                 "images": [], "local_images": local_images,
                 "audio": [], "local_audio": [], "text_elements": text_elements}})
         else:
+            if m.thinking:
+                # ChatGPT thoughts/reasoning_recap → Codex reasoning item.
+                # Real sessions carry encrypted_content we cannot forge; the
+                # readable channel is summary (summary_text), so thinking goes
+                # there verbatim. (bug report: Haru, 2026-12-03)
+                rows.append({"timestamp": _iso(ts - timedelta(milliseconds=2)),
+                             "type": "response_item", "payload": {
+                    "type": "reasoning",
+                    "id": "rs_" + secrets.token_hex(25),
+                    "summary": [{"type": "summary_text", "text": m.thinking}]}})
             if m.content:
                 rows.append({"timestamp": _iso(ts), "type": "event_msg", "payload": {
                     "type": "agent_message", "message": m.content,
