@@ -68,6 +68,23 @@ What the parser keeps and drops:
 - `thoughts` / reasoning become thinking blocks; hidden system noise is
   filtered out; missing timestamps fall back gracefully.
 
+**Provenance: the source wins.** A recommended framing from Haru (CTH
+architecture), quoted with permission:
+
+> The raw platform export is canonical source history. A converted
+> Codex session is continuation context, not historical authority.
+> If the conversion and the source ever disagree, the source wins.
+
+A converter inevitably makes representational choices — around branches,
+tool events, images, reasoning. Treat the derived session as a
+continuation surface, never retroactively as the original history.
+Keep your raw export; it is the archive.
+
+A note on `--model`: the value is written into `session_meta`, but
+current Codex builds keep the active model in turn context / runtime
+configuration and may ignore this field on resume — choose your model
+at resume time. The flag remains honest metadata, not a model selector.
+
 A practical note on long chats: Codex's effective context window is smaller
 than the file you can create (approx. 258k tokens with a 0.95 cutoff in
 recent builds). If your conversation is very long, convert it whole (the
